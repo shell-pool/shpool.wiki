@@ -1,4 +1,4 @@
-@thiswillbeyourgithub has [figured out](https://github.com/shell-pool/shpool/issues/49) how to use [fzf](https://github.com/junegunn/fzf) to launch shpool. Their config is:
+[@thiswillbeyourgithub](https://github.com/thiswillbeyourgithub/) [shared an example](https://github.com/shell-pool/shpool/issues/49) showing how to use [fzf](https://github.com/junegunn/fzf) as a minimalist shpool gui. Tested on zsh, the example below is triggered by the shortcut `ctrl+a followed by "w"` and allows to directly attach, create or kill sessions. Note: fzf can be severly outdated in a lot of distributions.
 
 ```
 # shpool session selector
