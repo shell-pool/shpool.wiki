@@ -1,0 +1,3 @@
+To get started with shpool, begin with [the README](https://github.com/shell-pool/shpool/blob/master/README.md). To learn about contributing to shpool, see [HACKING.md](https://github.com/shell-pool/shpool/blob/master/HACKING.md). For some finer details on configuring shpool see [CONFIG.md](https://github.com/shell-pool/shpool/blob/master/CONFIG.md).
+
+This wiki contains some aditional tips and tricks for using shpool.
