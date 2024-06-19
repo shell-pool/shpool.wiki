@@ -2,7 +2,7 @@
 
 ``` zsh
 ## directly checks if it should start a tmux session to avoir running the entire zshrc twice
-if [[ ! "$TERM" == "xterm-kitty" ]]  # kitty does not seem to work well and it's mainly to be used when I ssh into here
+if [[ -z $ZSH_ARGZERO ]]  # don't create a shpool is an argument was given to zsh
 then
     # create a new shpool session
     $(printenv | grep -q '^SHPOOL_SESSION_NAME=') || {  # if we're not already in a shpool session
