@@ -23,6 +23,7 @@ shpool_choose() {
         --height=~100% \
         --preview-window down:wrap \
         --header "Shpool sessions" \
+        --print-query \
         --no-select-1 \
         --no-exit-0
     )
