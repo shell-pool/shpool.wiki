@@ -10,7 +10,12 @@
 #     a/enter to attach
 #     ctrl+r to reload list
 shpool_choose() {
-    list=$(shpool list | tail -n +2)
+    if [ -z "$SHPOOL_SESSION_NAME" ]
+    then
+        cur_sess=""
+    else
+        cur_sess=" (current: '$SHPOOL_SESSION_NAME')"
+    fi
     cmd_output=$(
     shpool list | tail -n +2 | cut -f1 | fzf \
         --bind 'k:reload-sync(shpool kill {} ; shpool list | tail -n +2 | cut -f1)' \
@@ -22,7 +27,7 @@ shpool_choose() {
         --reverse \
         --height=~100% \
         --preview-window down:wrap \
-        --header "Shpool sessions" \
+        --header "Shpool sessions$cur_sess" \
         --print-query \
         --no-select-1 \
         --no-exit-0
