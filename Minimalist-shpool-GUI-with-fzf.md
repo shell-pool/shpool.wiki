@@ -14,6 +14,7 @@ shpool_choose() {
         --bind 'x:execute(shpool kill {})' \
         --bind 'a:execute(shpool attach --force {})' \
         --bind 'n:execute(shpool attach --force {})' \
+        --bind 'ctrl-r:reload-sync(shpool list | tail -n +2 | cut -f1 )' \
         --preview 'shpool list | tail -n +2 | sed -n "$(({n}+1))"p' \
         --bind "change:reload(shpool list | tail -n +2)" \
         --reverse \
