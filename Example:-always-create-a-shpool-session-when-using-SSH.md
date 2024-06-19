@@ -2,7 +2,7 @@
 
 ``` zsh
 ## directly checks if it should start a tmux session to avoir running the entire zshrc twice
-if [[ "$ZSH_ARGZERO" == "zsh" ]]  # don't create a shpool is an argument was given to zsh
+if [[ "$ZSH_ARGZERO" == *"zsh" ]]  # don't create a shpool is an argument was given to zsh
 then
     # create a new shpool session
     $(printenv | grep -q '^SHPOOL_SESSION_NAME=') || {  # if we're not already in a shpool session
