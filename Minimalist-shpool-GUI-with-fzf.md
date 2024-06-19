@@ -26,7 +26,7 @@ shpool_choose() {
         --print-query \
         --no-select-1 \
         --no-exit-0
-    )
+    ) || return
 
     # notify-send "$cmd_output"
     [ -n "$cmd_output" ] && shpool attach --force $cmd_output
