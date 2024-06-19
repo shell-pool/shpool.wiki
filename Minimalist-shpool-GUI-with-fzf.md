@@ -5,13 +5,14 @@
 # keybindings:
 #     k/x to kill
 #     a/n/enter to attach
+#     ctrl+r to reload list
 # Shortcut: ctrl+a then w
 shpool_choose() {
     list=$(shpool list | tail -n +2)
     cmd_output=$(
     shpool list | tail -n +2 | cut -f1 | fzf \
-        --bind 'k:execute(shpool kill {})' \
-        --bind 'x:execute(shpool kill {})' \
+        --bind 'k:reload-sync(shpool kill {} ; shpool list | tail -n +2 | cut -f1)' \
+        --bind 'x:reload-sync(shpool kill {} ; shpool list | tail -n +2 | cut -f1)' \
         --bind 'a:execute(shpool attach --force {})' \
         --bind 'n:execute(shpool attach --force {})' \
         --bind 'ctrl-r:reload-sync(shpool list | tail -n +2 | cut -f1 )' \
