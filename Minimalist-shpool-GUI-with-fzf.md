@@ -2,11 +2,13 @@
 
 ```
 # shpool session selector
+# Shortcut:
+#    ctrl+a then w to open the shpool session selector
+#    ctrl+a then d to detach the current shpool session
 # keybindings:
 #     k/x to kill
 #     a/enter to attach
 #     ctrl+r to reload list
-# Shortcut: ctrl+a then w
 shpool_choose() {
     list=$(shpool list | tail -n +2)
     cmd_output=$(
@@ -29,4 +31,5 @@ shpool_choose() {
     [ -n "$cmd_output" ] && shpool attach --force $cmd_output
 }
 bindkey -s "^aw" 'shpool_choose\n'
+bindkey -s "^ad" 'shpool detach\n'
 ```
