@@ -27,9 +27,21 @@ shpool_choose() {
         --no-select-1 \
         --no-exit-0
     ) || return
+    # query is what is entered by the user, it's always present
+    query=$(echo "$cmd_output" | head -n 1)
+    # selection is the lines after query, that are only here if some sessions matched the query
+    selection=$(echo "$cmd_output" | tail -n +2)
+    if [ "$selection" ]
+    then
+        # notify-send "SEL $selection"
+        shpool attach --force $selection
+        return
+    else
+        # notify-send "NOSEL: $cmd_output"
+        shpool attach --force $query
+        return
+    fi
 
-    # notify-send "$cmd_output"
-    [ -n "$cmd_output" ] && shpool attach --force $cmd_output
 }
 bindkey -s "^aw" 'shpool_choose\n'
 bindkey -s "^ad" 'shpool detach\n'
