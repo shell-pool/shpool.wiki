@@ -4,7 +4,7 @@ Make sure that your default shell arrives at a normal shell prompt when launched
 
 See [#66](https://github.com/shell-pool/shpool/issues/66) for more context. Once that issue is closed, you will be able to have interaction in your startup config by disabling the prompt with `prompt_prefix = ""`.
 
-# neovim does not resize properly after reattach
+## neovim does not resize properly after reattach
 
 Certain terminals support in-band resize events, and when neovim detects that such a terminal is attached, it will switch from listening for SIGWINCH events, which shpool generates to indicate size change to only paying attention to these in-band resizes. shpool does not know how to generate in-band resizes, so neovim will not know that it needs to redraw when the terminal reattaches with a new size.
 
