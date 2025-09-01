@@ -1,10 +1,12 @@
-[@thiswillbeyourgithub](https://github.com/thiswillbeyourgithub/) [shared an example](https://github.com/shell-pool/shpool/issues/49) showing how to use [fzf](https://github.com/junegunn/fzf) as a minimalist shpool gui. Tested on zsh, the example below is triggered by the shortcut `ctrl+a followed by "w"` and allows to directly attach, create or kill sessions. Note: fzf can be severly outdated in a lot of distributions.
+[@thiswillbeyourgithub](https://github.com/thiswillbeyourgithub/) [shared an example](https://github.com/shell-pool/shpool/issues/49) showing how to use [fzf](https://github.com/junegunn/fzf) as a minimalist shpool gui. Tested on zsh, the example below is triggered by the shortcut `ctrl+a followed by "w"` and allows to directly attach, create or kill sessions.
+
+Note: fzf can be severly outdated in a lot of distributions.
 
 ```
-# shpool session selector
 # Shortcut:
 #    ctrl+a then w to open the shpool session selector
 #    ctrl+a then d to detach the current shpool session
+#    ctrl+a then c to create a new shpool session
 # keybindings:
 #     k/x to kill
 #     a/enter to attach
@@ -12,25 +14,28 @@
 shpool_choose() {
     if [ -z "$SHPOOL_SESSION_NAME" ]
     then
-        cur_sess=""
+      cur_sess=""
+      list_cmd="shpool list | tail -n +2 | cut -f1"
     else
-        cur_sess=" (current: '$SHPOOL_SESSION_NAME')"
+      cur_sess=" (current: '$SHPOOL_SESSION_NAME')"
+      list_cmd="shpool list | tail -n +2 | cut -f1 | \grep -v $SHPOOL_SESSION_NAME"
     fi
     cmd_output=$(
-    shpool list | tail -n +2 | cut -f1 | fzf \
-        --bind 'k:reload-sync(shpool kill {} ; shpool list | tail -n +2 | cut -f1)' \
-        --bind 'x:reload-sync(shpool kill {} ; shpool list | tail -n +2 | cut -f1)' \
-        --bind 'a:execute(shpool attach --force {})' \
-        --bind 'ctrl-r:reload-sync(shpool list | tail -n +2 | cut -f1 )' \
-        --preview 'shpool list | tail -n +2 | sed -n "$(({n}+1))"p' \
-        --bind "change:reload(shpool list | tail -n +2 | cut -f1)" \
-        --reverse \
-        --height=~100% \
-        --preview-window down:wrap \
-        --header "Shpool sessions$cur_sess" \
-        --print-query \
-        --no-select-1 \
-        --no-exit-0
+      eval "$list_cmd" | fzf \
+          --bind "k:reload-sync(shpool kill {} ; $list_cmd)" \
+          --bind "x:reload-sync(shpool kill {} ; $list_cmd)" \
+          --bind "a:execute(shpool attach --force {})" \
+          --bind "ctrl-r:reload-sync($list_cmd)" \
+          --preview 'shpool list | grep {1}' \
+          --bind "change:reload($list_cmd)" \
+          --reverse \
+          --height=~100% \
+          --preview-window down:wrap \
+          --header "Shpool sessions$cur_sess" \
+          --no-select-1 \
+          --no-info \
+          --cycle \
+          --no-exit-0
     ) || return
     # query is what is entered by the user, it's always present
     query=$(echo "$cmd_output" | head -n 1)
@@ -50,4 +55,6 @@ shpool_choose() {
 }
 bindkey -s "^aw" 'shpool_choose\n'
 bindkey -s "^ad" 'shpool detach\n'
+alias shpool_create='shpool attach -f "$(date  +%m/%d_%H:%M:%S)"'
+bindkey -s "^ac" 'shpool_create\n'
 ```
