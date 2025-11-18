@@ -6,4 +6,4 @@ This wiki contains some aditional tips and tricks for using and configuring shpo
 
 * [Launching shpool from fzf](https://github.com/shell-pool/shpool/wiki/Launching-shpool-with-fzf)
 * [Manual prompt annotation](https://github.com/shell-pool/shpool/wiki/Manual-Prompt-Annotation)
-* [Picking up forwarded env vars](https://github.com/shell-pool/shpool/wiki/Picking-up-forwarded-env-vars-on-reattach)
+* [Picking up forwarded env vars on reattach](https://github.com/shell-pool/shpool/wiki/Picking-up-forwarded-env-vars-on-reattach)
