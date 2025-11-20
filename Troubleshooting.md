@@ -17,3 +17,7 @@ As a workaround, you can run
 from within neovim after the reattach.
 
 See #240 for updates on the status of this issue.
+
+## prompt prefix does not appear in nu shell
+
+Shpool does not support injecting prompts into nu shell. Prior to #272 being merged and released, this manifests as shpool hanging while trying to spawn a nu shell. After that fix, shpool will work with nu, but will not inject a prompt prefix even if you configure one. Either way, shpool will work with nu when `prompt_prefix = ""`.
