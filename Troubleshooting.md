@@ -29,3 +29,7 @@ See #276 for additional context.
 ## prompt prefix does not appear in nu shell
 
 Shpool does not support injecting prompts into nu shell. Prior to #272 being merged and released, this manifests as shpool hanging while trying to spawn a nu shell. After that fix, shpool will work with nu, but will not inject a prompt prefix even if you configure one. Either way, shpool will work with nu when `prompt_prefix = ""`.
+
+## shpool breaks venv prompt prefix
+
+Python's venv (and lots of other programs which touch your prompt), does not correctly handle pre-existing PROMPT_COMMAND hooks, so it's usual prompt annotation won't work if you have shpool's default prompt prefix working. The best workaround is to write a custom prompt hook yourself and disable shpool's `prompt_prefix` support. See https://github.com/shell-pool/shpool/issues/312 for more details.
